@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order_id }} · SnackTrack{% endblock %}
+{% block body %}
+<a class="back" href="/dashboard">← My orders</a>
+<h1>Order #{{ order_id }} <small id="status"></small></h1>
+<p class="sub">&nbsp;</p>
+<dl class="rows" id="rows"><p class="note">Loading…</p></dl>
+<script>
+const F=[['Customer','customer'],['Items','item'],['Address','address'],['Phone','phone'],['Note','note']];
+fetch('/api/orders/{{ order_id }}').then(async r=>{
+  if(!r.ok){rows.innerHTML='<p class="note">Order not found.</p>';return}
+  const o=await r.json();status.textContent=o.status;rows.innerHTML='';
+  F.forEach(([l,k])=>{if(!o[k])return;const d=document.createElement('div');d.className='row';
+    d.innerHTML='<dt></dt><dd></dd>';d.children[0].textContent=l;d.children[1].textContent=o[k];rows.append(d)});
+});
+</script>
+{% endblock %}

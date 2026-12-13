@@ -48,6 +48,14 @@ def dashboard():
     return render_template("dashboard.html", name=current_user()["name"])
 
 
+@app.route("/orders/<int:order_id>")
+def order_page(order_id):
+    # Page shell only; the data comes from /api/orders/<id>.
+    if "uid" not in session:
+        return redirect("/")
+    return render_template("order.html", name=current_user()["name"], order_id=order_id)
+
+
 @app.route("/logout")
 def logout():
     session.clear()
@@ -70,7 +78,10 @@ def get_order(order_id):
     # BUG (unless FIXED): nobody asks whether this order is YOURS.
     if FIXED and order["user_id"] != session["uid"]:
         abort(404)
-    return jsonify({"id": order_id, **order})
+    owner = USERS[order["user_id"]]
+    return jsonify({"id": order_id, **order, "status": "Delivered",
+                    "customer": owner["name"], "address": owner["address"],
+                    "phone": owner["phone"]})
 
 
 @app.route("/api/users/<int:user_id>")

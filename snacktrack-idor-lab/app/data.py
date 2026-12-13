@@ -6,7 +6,8 @@ _ITEMS = ["Nasi Goreng", "Mie Ayam", "Sate Ayam", "Gado-Gado", "Bakso",
           "Es Teh", "Martabak", "Soto Betawi"]
 
 USERS = {
-    uid: {"username": name.lower(), "name": name, "address": f"Jl. Contoh No. {uid}"}
+    uid: {"username": name.lower(), "name": name, "address": f"Jl. Contoh No. {uid}",
+          "phone": f"+62 812 0000 {uid:04d}"}
     for uid, name in enumerate(_NAMES, start=1)
 }
 USERS[12]["password"] = "snack123"  # your demo account: budi

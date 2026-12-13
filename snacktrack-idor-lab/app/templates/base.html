@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}SnackTrack{% endblock %}</title>
+<link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header class="bar"><div class="in">
+  <a class="logo" href="/dashboard"><i>🍴</i>SnackTrack</a>
+  {% if name %}<a class="pill" href="/logout" title="Log out">Logged in as: {{ name }}</a>{% endif %}
+</div></header>
+<main>{% block body %}{% endblock %}</main>
+</body></html>

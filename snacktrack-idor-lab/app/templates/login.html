@@ -1,7 +1,12 @@
-<!doctype html><meta charset="utf-8"><title>SnackTrack</title>
-<style>body{font-family:system-ui;max-width:22rem;margin:4rem auto;padding:0 1rem}input,button{display:block;width:100%;margin:.5rem 0;padding:.6rem;box-sizing:border-box}</style>
-<h1>SnackTrack</h1>
-<p>Demo account: <b>budi</b> / <b>snack123</b></p>
-{% if error %}<p style="color:#c00">{{ error }}</p>{% endif %}
-<form method="post"><input name="username" placeholder="Username" required>
-<input name="password" type="password" placeholder="Password" required><button>Log in</button></form>
+{% extends "base.html" %}
+{% block body %}
+<form class="login" method="post">
+  <h1>Welcome back</h1>
+  <p class="sub">Track your snacks, bite by bite.</p>
+  <p class="demo">Demo account: <b>budi</b> / <b>snack123</b></p>
+  {% if error %}<div class="err">{{ error }}</div>{% endif %}
+  <label for="u">Username</label><input id="u" name="username" required autofocus>
+  <label for="p">Password</label><input id="p" name="password" type="password" required>
+  <button class="go">Log in</button>
+</form>
+{% endblock %}

@@ -1,0 +1,8 @@
+services:
+  snacktrack:
+    build: .
+    ports:
+      # 127.0.0.1 keeps this vulnerable app reachable from your own machine only.
+      - "127.0.0.1:8080:5000"
+    environment:
+      FIXED: "${FIXED:-0}"

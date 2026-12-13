@@ -7,11 +7,15 @@ A fictional food delivery app that is **vulnerable on purpose**, built for Cyber
 
 ## Run
 
+    git clone https://github.com/hand-agent/vulns-labs.git
+    cd vulns-labs/snacktrack-idor-lab
     docker compose up --build
 
 Open http://localhost:8080 and log in as `budi` / `snack123`.
 
 ## Mission
+Video walkthrough of the bug: https://youtu.be/yVyNEzLYvAU
+
 Find the hidden flag, format `SNACK{...}`. Post it in the comments of the article.
 
 <details><summary>Hint 1</summary>Watch which URL the page calls when you click an order.</details>
